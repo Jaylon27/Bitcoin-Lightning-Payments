@@ -1,0 +1,6 @@
+@BitcoinPayments.API_HostAddress = http://localhost:5145
+
+GET {{BitcoinPayments.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
