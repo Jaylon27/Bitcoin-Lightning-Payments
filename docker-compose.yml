@@ -1,0 +1,27 @@
+services:
+  api:
+    build: .
+    ports:
+      - "5194:8080"
+    depends_on:
+      - db
+    environment:
+      - DB_CONNECTION_STRING=Host=db;Database=payments;Username=jaylonjones;Password=Panthers27!
+      - SIMULATION_MODE=true
+      - NETWORK_MODE=regtest
+    volumes:
+      - ./logs:/app/logs
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: jaylonjones
+      POSTGRES_PASSWORD: Panthers27!
+      POSTGRES_DB: payments
+    ports:
+      - "5434:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:
