@@ -8,6 +8,16 @@ public class User
     public DateTime UpdatedAt { get; set; }
 
     public ICollection<Payment> SentPayments { get; } = new List<Payment>();
-    public ICollection<Payment> ReceivedPayments { get;  } = new List<Payment>();
-    public ICollection<TransactionLedger> LedgerEntries { get;  } = new List<TransactionLedger>();
+    public ICollection<Payment> ReceivedPayments { get; } = new List<Payment>();
+    public ICollection<TransactionLedger> LedgerEntries { get; } = new List<TransactionLedger>();
+    
+    public void Debit(decimal amountBtc)
+    {
+        BalanceBtc -= amountBtc;
+    }
+
+    public void Credit(decimal amountBtc)
+    {
+        BalanceBtc += amountBtc;
+    }
 }

@@ -13,6 +13,6 @@ public class TransactionLedger
 
 public enum TransactionType
 {
-    Deposit,
-    Credit
+    Credit,
+    Debit
 }

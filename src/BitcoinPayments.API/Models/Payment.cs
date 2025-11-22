@@ -15,8 +15,19 @@ public class Payment
     public User Receiver { get; set; }
     public ICollection<TransactionLedger> LedgerEntries { get; } = new List<TransactionLedger>();
 
+    public void MarkCompleted()
+    {
+        Status = PaymentStatus.Completed;
+        SettledAt = DateTime.UtcNow;
+    }
 
+    public void MarkFailed(FailureReason reason)
+    {
+        Status = PaymentStatus.Failed;
+        FailureReason = reason;
+    }
 }
+
 public enum PaymentStatus
 {
     Pending,
@@ -32,3 +43,4 @@ public enum FailureReason
     InvalidPaymentMethod,
 
 }
+
