@@ -1,0 +1,26 @@
+{
+  "name": "Bitcoin Payments Microservice",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csharp",
+        "ms-dotnettools.csdevkit",
+        "ms-dotnettools.vscode-dotnet-runtime"
+      ],
+      "settings": {
+        "omnisharp.enableEditorConfigSupport": true,
+        "dotnet.server.useOmnisharp": true
+      }
+    }
+  },
+  
+  "forwardPorts": [5145, 7166],
+  
+  "postCreateCommand": "dotnet restore BitcoinPaymentsMicroservice.sln",
+  
+  "remoteUser": "root"
+}

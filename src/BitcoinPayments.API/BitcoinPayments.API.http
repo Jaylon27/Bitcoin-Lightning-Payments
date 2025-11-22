@@ -1,6 +1,38 @@
-@BitcoinPayments.API_HostAddress = http://localhost:5145
+@BitcoinPayments.API_HostAddress = http://localhost:5194
 
+### Health Check - Weather Forecast
 GET {{BitcoinPayments.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+### Create a new payment
+POST {{BitcoinPayments.API_HostAddress}}/api/payments
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{
+  "fromUserId": "00000000-0000-0000-0000-000000000001",
+  "toUserId": "00000000-0000-0000-0000-000000000002",
+  "amountBtc": 0.001
+}
+
+###
+
+### Get payment by ID (replace with actual payment ID)
+GET {{BitcoinPayments.API_HostAddress}}/api/payments/00000000-0000-0000-0000-000000000001
+Accept: application/json
+
+###
+
+### Settle a payment (replace with actual payment ID)
+POST {{BitcoinPayments.API_HostAddress}}/api/payments/00000000-0000-0000-0000-000000000001/settle
+Content-Type: application/json
+
+###
+
+### Get user payment history (replace with actual user ID)
+GET {{BitcoinPayments.API_HostAddress}}/api/users/00000000-0000-0000-0000-000000000001/payments
 Accept: application/json
 
 ###

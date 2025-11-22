@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    volumes:
+      # Mount source code for live editing
+      - ..:/workspace:cached
+      # Persist .NET NuGet packages
+      - nuget-packages:/root/.nuget/packages
+    command: sleep infinity
+    network_mode: service:db
+    environment:
+      - DB_CONNECTION_STRING=Host=localhost;Database=payments;Username=jaylonjones;Password=Panthers27!
+      - SIMULATION_MODE=true
+      - NETWORK_MODE=regtest
+      - ASPNETCORE_ENVIRONMENT=Development
+
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: jaylonjones
+      POSTGRES_PASSWORD: Panthers27!
+      POSTGRES_DB: payments
+    ports:
+      - "5432:5432"
+
+volumes:
+  postgres-data:
+  nuget-packages:
