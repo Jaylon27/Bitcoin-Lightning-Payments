@@ -13,6 +13,7 @@ public class Payment
     public string TraceId { get; set; }
     public User Sender { get; set; }
     public User Receiver { get; set; }
+    public Invoice LightningInvoice { get; set; }
     public ICollection<TransactionLedger> LedgerEntries { get; } = new List<TransactionLedger>();
 
     public void MarkCompleted()
@@ -42,5 +43,12 @@ public enum FailureReason
     InvalidCurrency,
     InvalidPaymentMethod,
 
+}
+
+public enum PaymentType
+{
+    Lightning,
+    OnChain,
+    Fiat,  // Internal
 }
 

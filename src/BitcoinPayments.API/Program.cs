@@ -61,7 +61,8 @@ using (var scope = app.Services.CreateScope())
 app.UseSwagger();
 app.UseSwaggerUI();
 
-app.UseHttpsRedirection();
+// Only use HTTPS redirection in non-production or when HTTPS is properly configured
+// app.UseHttpsRedirection();
 
 app.UseRouting();
 app.MapControllers();

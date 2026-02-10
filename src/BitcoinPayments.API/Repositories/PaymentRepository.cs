@@ -20,6 +20,8 @@ public class PaymentRepository : IPaymentRepository
             .FirstOrDefaultAsync(p => p.Id == paymentId);
 
     public async Task<Payment?> SettlePaymentAsync(Guid paymentId) => await _context.Payments.FindAsync(paymentId);
+    
+    // SettleLightningPaymentAsync();
     public async Task SaveChangesAsync() => await _context.SaveChangesAsync();
 
     public async Task UpdatePaymentAsync(Payment payment) => _context.Payments.Update(payment);
